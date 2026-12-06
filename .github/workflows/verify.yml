@@ -1,0 +1,32 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    name: lint and verify disclosure hash
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install verifier
+        run: pip install "git+https://github.com/fitzyracing1/concept-hash.git"
+
+      - name: Verify SHA-256 and concept-hash stamp
+        run: python3 scripts/verify_proof.py
+
+      - name: Import the interface sketch
+        run: python3 -c "import sys; sys.path.insert(0, 'src'); import universal_adapter; from universal_adapter.actions import parse_actions, ALL_TYPES; assert 'tap' in ALL_TYPES and 'set_wheel_velocity' in ALL_TYPES and 'estop' in ALL_TYPES; print('sketch ok', len(ALL_TYPES), 'action types')"
+
+      - name: Markdown lint
+        run: |
+          npm install --global markdownlint-cli
+          markdownlint README.md docs --config .markdownlint.json
