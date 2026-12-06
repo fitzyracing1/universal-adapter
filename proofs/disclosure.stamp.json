@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "title": "Universal Adapter",
+    "document": "docs/IDEA.md",
+    "disclosure_date": "2026-12-06",
+    "author": "Joshua Almeida",
+    "repository": "https://github.com/fitzyracing1/universal-adapter",
+    "library": "https://github.com/fitzyracing1/concept-hash",
+    "library_version": "0.1.0",
+    "library_commit": "a8c1cd333a0ad6ce9bf6827139caa68ca5352621",
+    "embedder": "all-MiniLM-L6-v2",
+    "concept_hash_scheme": "ch1",
+    "bits": 128,
+    "document_bytes": 31143,
+    "notes": "SHA-256 is over the exact UTF-8 bytes of docs/IDEA.md. The concept hash is a meaning fingerprint from concept-hash v0.1.0 and is only comparable within the same embedder space. The public GitHub commit is itself a dated record."
+  },
+  "stamp": {
+    "concept_hash": "ch1:128:f4b2cc22e38be04f173fdcbb442ff2ad",
+    "sha256": "13070a8039571b545228efa6d018586fba5b97cb3586e211ca1df6b555e65cc7",
+    "author": "Joshua Almeida",
+    "timestamp": "2026-12-06T08:47:12+00:00",
+    "public_key": "EiUejKTnLBFBJdrOJWwV1LfHTTC1Mtx9hcdIWh3Ufw8=",
+    "signature": "GMqUpgTUQbxt9KwzLkLmIa49TbLe11/lrvFEdosXLwvjQoJM9ChC3uTCtzd1dw5bcFQhnOvheDoLwZjZmCmdCQ=="
+  }
+}
